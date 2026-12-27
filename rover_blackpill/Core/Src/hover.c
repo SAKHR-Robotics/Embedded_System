@@ -5,7 +5,7 @@
 #define MAX_RPM    200.0f   // same as N_MOT_MAX in the hoverboard
 #define ONLINE_MS  100      // no feedback for this long = board lost
 #define CMD_MS     200      // no new speed for this long = stop
-#define FIRST_CMD_MS 10000U // time to issue the first terminal command after ARM
+#define FIRST_CMD_MS 5000U // time to issue the first terminal command after ARM
 #define TICK_WRAP  9000
 
 Hover front, rear;

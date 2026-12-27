@@ -6,7 +6,7 @@
  *   Send it all the time (20 Hz). If it stops for 0.2 s the motors stop.
  * Receives /drive/arm (std_msgs/Bool, reliable): true arms, false disarms.
  *   Start disarmed. After a stop or rejected arm, send false then true.
- *   Send the first command within 10 s. Zero RPM never changes authorization.
+ *   Send the first command within 5 s. Zero RPM never changes authorization.
  *
  * Sends    /wheel_state (std_msgs/Float32MultiArray), 23 values, 10 Hz:
  *   [0..3]   real speed FL, FR, RL, RR (RPM)
