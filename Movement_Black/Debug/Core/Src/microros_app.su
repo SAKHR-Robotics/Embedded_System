@@ -1,0 +1,5 @@
+../Core/Src/microros_app.c:69:13:cmd_callback	32	static
+../Core/Src/microros_app.c:84:13:publish_state	8	static
+../Core/Src/microros_app.c:111:13:create_entities	232	static
+../Core/Src/microros_app.c:132:13:destroy_entities	16	static
+../Core/Src/microros_app.c:146:6:microros_app_run	80	static

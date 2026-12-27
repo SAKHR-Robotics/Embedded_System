@@ -1,0 +1,4 @@
+../Core/Src/fake_board.c:13:6:Fake_Init	16	static
+../Core/Src/fake_board.c:18:13:readByte	24	static
+../Core/Src/fake_board.c:32:14:wrap	16	static
+../Core/Src/fake_board.c:38:6:Fake_Update	80	static

@@ -1,0 +1,4 @@
+../Core/Src/fake_board.c:13:6:Fake_Init	1
+../Core/Src/fake_board.c:18:13:readByte	7
+../Core/Src/fake_board.c:32:14:wrap	3
+../Core/Src/fake_board.c:38:6:Fake_Update	8
