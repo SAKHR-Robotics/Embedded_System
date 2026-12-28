@@ -3,12 +3,12 @@
  *
  * Receives /wheel_cmd   (std_msgs/Float32MultiArray), 4 values, RPM:
  *   [front left, front right, rear left, rear right]
- *   Send it all the time (20 Hz). If it stops for 0.2 s the motors stop.
+ *   Send it all the time (50 Hz). If it stops for 0.2 s the motors stop.
  * Receives /drive/arm (std_msgs/Bool, reliable): true arms, false disarms.
  *   Start disarmed. After a stop or rejected arm, send false then true.
  *   Send the first command within 5 s. Zero RPM never changes authorization.
  *
- * Sends    /wheel_state (std_msgs/Float32MultiArray), 23 values, 10 Hz:
+ * Sends    /wheel_state (std_msgs/Float32MultiArray), 24 values, 10 Hz:
  *   [0..3]   real speed FL, FR, RL, RR (RPM)
  *   [4..5]   battery voltage front board, rear board (V)
  *   [6..9]   motor error FL, FR, RL, RR (0 = OK)
@@ -17,6 +17,7 @@
  *   [14..17] hall sensor ticks FL, FR, RL, RR (about 90 per wheel turn)
  *   [18..21] battery-side motor current FL, FR, RL, RR (A)
  *   [22]     1 = armed, 0 = disarmed
+ *   [23]     peak command gap in ms since first speed packet of last ARM
  */
 #include "microros_app.h"
 #include "main.h"
@@ -68,7 +69,7 @@ static rcl_publisher_t statePub;
 static rclc_executor_t executor;
 
 static float cmdData[4];
-#define STATE_COUNT 23
+#define STATE_COUNT 24
 static float stateData[STATE_COUNT];
 static std_msgs__msg__Float32MultiArray cmdMsg;
 static std_msgs__msg__Float32MultiArray stateMsg;
@@ -121,6 +122,7 @@ static void publish_state(void)
   stateData[20] = rear.ampsL;
   stateData[21] = rear.ampsR;
   stateData[22] = Drive_Unlocked() ? 1.0f : 0.0f;
+  stateData[23] = (float)Drive_MaxGapMs();
   if (rcl_publish(&statePub, &stateMsg, NULL) != RCL_RET_OK) rcl_reset_error();
 }
 

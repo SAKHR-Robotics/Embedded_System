@@ -49,6 +49,7 @@ bool Hover_Online(const Hover *h);
 void Drive_Lock(void);     // local stop, require a new arm edge
 void Drive_RequestArm(bool request);
 bool Drive_Unlocked(void);
+uint32_t Drive_MaxGapMs(void);
 bool Drive_Ready(void);
 void Drive_SetRPM(float fl, float fr, float rl, float rr);
 void Drive_Update(void);   // call every 20 ms

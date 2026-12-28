@@ -11,6 +11,7 @@
 Hover front, rear;
 static float target[4];     // FL, FR, RL, RR
 static uint32_t lastCmd;
+static volatile uint32_t maxGapMs;
 static volatile bool armed;
 static bool armRequested;
 static bool waitingForCommand;
@@ -127,7 +128,16 @@ bool Drive_Ready(void) {
 #endif
 }
 
+uint32_t Drive_MaxGapMs(void) { return maxGapMs; }
+
+static void recordGap(uint32_t now) {
+  uint32_t gap = now - lastCmd;
+  if (!waitingForCommand && gap > maxGapMs) maxGapMs = gap;
+}
+
 void Drive_Lock(void) {
+  // Include the final silence even when the watchdog fires before another packet.
+  if (armed) recordGap(HAL_GetTick());
   armed = false;
   memset(target, 0, sizeof(target));
 }
@@ -154,6 +164,7 @@ void Drive_RequestArm(bool request) {
 
   memset(target, 0, sizeof(target));
   lastCmd = now;
+  maxGapMs = 0;
   waitingForCommand = true;
   armed = true;
 }
@@ -172,6 +183,7 @@ void Drive_SetRPM(float fl, float fr, float rl, float rr) {
     Drive_Lock();
     return;
   }
+  recordGap(now);
   waitingForCommand = false;
   lastCmd = now;
   target[0] = fl; target[1] = fr; target[2] = rl; target[3] = rr;
